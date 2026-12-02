@@ -1,0 +1,14 @@
+CONFIG_BT_ENABLED=y
+CONFIG_BT_BLUEDROID_ENABLED=n
+CONFIG_BT_NIMBLE_ENABLED=y
+# MeshCore companion: bonding survives reboots, and the SX126x driver needs 1 ms ticks to poll quickly
+CONFIG_BT_NIMBLE_NVS_PERSIST=y
+CONFIG_FREERTOS_HZ=1000
+CONFIG_MESHCORE_COMPANION=y
+# Optional ILI9341 status display; set to n if no display is wired
+CONFIG_MESHCORE_DISPLAY=y
+CONFIG_LV_FONT_MONTSERRAT_14=y
+CONFIG_LV_FONT_MONTSERRAT_16=y
+# LVGL objects live on the heap: the built-in 64 KB pool would sit in scarce static DRAM
+CONFIG_LV_USE_CLIB_MALLOC=y
+

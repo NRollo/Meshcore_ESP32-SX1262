@@ -100,6 +100,22 @@ idf.py menuconfig
 idf.py flash
 ```
 
+## Using VSCode and PlatformIO
+Every example has a `platformio.ini` (ESP-IDF framework) and shares the driver in `components/ra01s`.   
+Install the [PlatformIO IDE](https://platformio.org/install/ide?install=vscode) extension and open `esp-idf-sx126x.code-workspace`, or open a single example folder.   
+
+```Shell
+git clone https://github.com/nopnop2002/esp-idf-sx126x
+cd esp-idf-sx126x/basic/
+pio run -e esp32dev -t menuconfig
+pio run -e esp32dev -t upload
+pio device monitor
+```
+
+Environments: `esp32dev`, `esp32s2`, `esp32s3`, `esp32c3`.   
+`nimble` has no `esp32s2` (no Bluetooth), and `tusb-serial`/`vcp` only have `esp32s2`/`esp32s3` (USB OTG).   
+For other boards, change `board =` in `platformio.ini`.   
+
 __Note for ESP32C3__   
 For some reason, there are development boards that cannot use GPIO06, GPIO08, GPIO09, GPIO19 for SPI clock pins.   
 According to the ESP32C3 specifications, these pins can also be used as SPI clocks.   

@@ -15,4 +15,190 @@ menu "Application Configuration"
 				As the receiver.
 	endchoice
 
+	config MESHCORE_COMPANION
+		bool "MeshCore companion firmware"
+		depends on BT_NIMBLE_ENABLED
+		default n
+		help
+			Run a MeshCore companion node instead of the raw LoRa sender/receiver.
+			The MeshCore phone app connects over BLE (Nordic UART service) and
+			uses this device as its LoRa radio. The sender/receiver setting
+			above is ignored in this mode.
+
+	menu "MeshCore companion"
+		depends on MESHCORE_COMPANION
+
+		config MESHCORE_MAX_CONTACTS
+			int "Maximum number of contacts"
+			range 8 400
+			default 100
+			help
+				Size of the contact table. Contacts are stored in NVS; the
+				"mcstore" partition of ESP32_OTA_4M.csv has room for the default.
+				With only the default 16 KB NVS partition keep this at 24 or less.
+
+		config MESHCORE_MAX_CHANNELS
+			int "Maximum number of group channels"
+			range 1 40
+			default 8
+
+		config MESHCORE_BLE_PIN
+			int "Default BLE pairing PIN"
+			range 0 999999
+			default 123456
+			help
+				PIN the phone asks for when pairing (6 digits). 0 disables the PIN
+				(unauthenticated "just works" pairing). The app can change it later.
+
+		config MESHCORE_MAX_TX_POWER
+			int "Maximum TX power [dBm]"
+			range -3 22
+			default 22
+
+		config MESHCORE_DEFAULT_FREQ_KHZ
+			int "Default frequency [kHz]"
+			range 150000 960000
+			default 869618
+			help
+				Used until the phone app configures the radio. The default is
+				the MeshCore EU/UK narrow preset.
+
+		config MESHCORE_DEFAULT_BW_HZ
+			int "Default bandwidth [Hz]"
+			range 7800 500000
+			default 62500
+
+		config MESHCORE_DEFAULT_SF
+			int "Default spreading factor"
+			range 5 12
+			default 8
+
+		config MESHCORE_DEFAULT_CR
+			int "Default coding rate denominator (4/x)"
+			range 5 8
+			default 5
+
+		config MESHCORE_ALLOW_KEY_EXPORT
+			bool "Allow exporting/importing the private key over BLE"
+			default n
+			help
+				Enables the phone app's backup/restore of the node identity.
+				The private key is then readable by anyone who can pair with the device.
+
+		menuconfig MESHCORE_DISPLAY
+			bool "ILI9341 SPI display (LVGL status screens)"
+			depends on SOC_SPI_PERIPH_NUM > 2
+			default n
+			help
+				Shows node status, received messages and recently heard nodes on a
+				240x320 ILI9341 SPI display (e.g. 2.2"). The screens rotate
+				automatically; the display is output only. Needs a second SPI host,
+				so it is not available on single-host chips such as the ESP32-C3.
+				LVGL and the ILI9341 driver are fetched by the IDF component manager
+				at build time (network access needed the first time).
+
+		if MESHCORE_DISPLAY
+
+			config MESHCORE_DISPLAY_MOSI_GPIO
+				int "Display MOSI (SDA) GPIO"
+				range 0 48
+				default 13
+
+			config MESHCORE_DISPLAY_SCLK_GPIO
+				int "Display SCLK (SCK) GPIO"
+				range 0 48
+				default 14
+
+			config MESHCORE_DISPLAY_CS_GPIO
+				int "Display CS GPIO"
+				range 0 48
+				default 27
+
+			config MESHCORE_DISPLAY_DC_GPIO
+				int "Display DC (D/C) GPIO"
+				range 0 48
+				default 26
+
+			config MESHCORE_DISPLAY_RST_GPIO
+				int "Display RESET GPIO (-1 = not connected)"
+				range -1 48
+				default 25
+
+			config MESHCORE_DISPLAY_BL_GPIO
+				int "Display backlight GPIO (-1 = always on / not connected)"
+				range -1 48
+				default 33
+
+			config MESHCORE_DISPLAY_BL_ACTIVE_HIGH
+				bool "Backlight is on when the GPIO is high"
+				default y
+
+			config MESHCORE_DISPLAY_SPI_MHZ
+				int "Display SPI clock [MHz]"
+				range 5 80
+				default 40
+
+			config MESHCORE_DISPLAY_SWAP_XY
+				bool "Swap X and Y (landscape, 320x240)"
+				default y
+				help
+					The defaults (swap, mirror X, mirror Y) give a landscape picture
+					with the top of the screen on the panel's left side, i.e. the
+					normal portrait picture rotated 90 degrees counter-clockwise.
+					Portrait is: swap off, mirror X on, mirror Y off.
+
+			config MESHCORE_DISPLAY_MIRROR_X
+				bool "Mirror X"
+				default y
+
+			config MESHCORE_DISPLAY_MIRROR_Y
+				bool "Mirror Y"
+				default y
+
+			config MESHCORE_DISPLAY_BGR
+				bool "Panel uses BGR colour order"
+				default y
+				help
+					Disable if red and blue are swapped.
+
+			config MESHCORE_DISPLAY_INVERT
+				bool "Invert colours"
+				default n
+				help
+					Enable if the picture looks like a negative.
+
+			config MESHCORE_DISPLAY_PAGE_SECS
+				int "Seconds per screen when rotating"
+				range 2 60
+				default 6
+
+			config MESHCORE_DISPLAY_BUTTON_GPIO
+				int "Button GPIO to switch screens (-1 = no button)"
+				range -1 48
+				default 0
+				help
+					A press (to ground, internal pull-up) shows the next screen. The
+					first press also stops the automatic screen changes, including the
+					jump to a new message, until the next reboot. The default GPIO 0 is
+					the BOOT button of most ESP32 dev boards; it must not be held low
+					while the chip resets. GPIOs 34-39 have no internal pull-up and
+					need an external one.
+
+			config MESHCORE_DISPLAY_BL_TIMEOUT_SECS
+				int "Switch the backlight off after this many idle seconds (0 = never)"
+				range 0 3600
+				default 0
+				help
+					Needs a backlight GPIO. A received message or a BLE connection
+					change turns it on again.
+
+			config MESHCORE_DISPLAY_HIDE_MESSAGES
+				bool "Do not show message text"
+				default n
+				help
+					Show only that a message arrived, not its content.
+
+		endif
+	endmenu
+
 endmenu 

@@ -320,6 +320,12 @@ uint8_t LoRaReceive(uint8_t *pData, int16_t len)
 
 bool LoRaSend(uint8_t *pData, int16_t len, uint8_t mode)
 {
+	return LoRaSendTimeout(pData, len, mode, 500);
+}
+
+// Same as LoRaSend, with an explicit TX timeout (0 = none) for slow modulations
+bool LoRaSendTimeout(uint8_t *pData, int16_t len, uint8_t mode, uint32_t timeoutInMs)
+{
 	uint16_t irqStatus;
 	bool rv = false;
 	
@@ -335,7 +341,7 @@ bool LoRaSend(uint8_t *pData, int16_t len, uint8_t mode)
 		ClearIrqStatus(SX126X_IRQ_ALL);
 		
 		WriteBuffer(pData, len);
-		SetTx(500);
+		SetTx(timeoutInMs);
 
 		if ( mode & SX126x_TXMODE_SYNC )
 		{

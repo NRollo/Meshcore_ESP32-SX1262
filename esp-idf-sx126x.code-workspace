@@ -1,0 +1,33 @@
+{
+	"folders": [
+		{ "name": "basic", "path": "basic" },
+		{ "name": "http", "path": "http" },
+		{ "name": "https", "path": "https" },
+		{ "name": "interrupt", "path": "interrupt" },
+		{ "name": "mqtt", "path": "mqtt" },
+		{ "name": "nimble", "path": "nimble" },
+		{ "name": "ping-pong", "path": "ping-pong" },
+		{ "name": "ssl", "path": "ssl" },
+		{ "name": "tcp-socket", "path": "tcp-socket" },
+		{ "name": "tusb-serial", "path": "tusb-serial" },
+		{ "name": "udp-socket", "path": "udp-socket" },
+		{ "name": "vcp", "path": "vcp" },
+		{ "name": "web-form", "path": "web-form" },
+		{ "name": "ws", "path": "ws" },
+		{ "name": "components", "path": "components" }
+	],
+	"settings": {
+		"files.associations": {
+			"*.h": "c"
+		}
+	},
+	"extensions": {
+		"recommendations": [
+			"platformio.platformio-ide",
+			"ms-vscode.cpptools"
+		],
+		"unwantedRecommendations": [
+			"ms-vscode.cmake-tools"
+		]
+	}
+}

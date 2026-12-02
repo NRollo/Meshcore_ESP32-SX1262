@@ -1,0 +1,15 @@
+dependencies:
+  # Only fetched when the optional display is enabled. The Kconfig symbols are chained
+  # because they are not evaluable while their prerequisites are off.
+  espressif/esp_lcd_ili9341:
+    version: "^2.1.0"
+    matches:
+      - if: "$CONFIG{BT_NIMBLE_ENABLED} == True && $CONFIG{MESHCORE_COMPANION} == True && $CONFIG{MESHCORE_DISPLAY} == True"
+  espressif/esp_lvgl_port:
+    version: "^2.9.0"
+    matches:
+      - if: "$CONFIG{BT_NIMBLE_ENABLED} == True && $CONFIG{MESHCORE_COMPANION} == True && $CONFIG{MESHCORE_DISPLAY} == True"
+  lvgl/lvgl:
+    version: ">=9.2,<10"
+    matches:
+      - if: "$CONFIG{BT_NIMBLE_ENABLED} == True && $CONFIG{MESHCORE_COMPANION} == True && $CONFIG{MESHCORE_DISPLAY} == True"
