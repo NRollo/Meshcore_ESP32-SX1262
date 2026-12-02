@@ -1,6 +1,6 @@
 # Meshcore_ESP32-SX1262
 
-A [MeshCore](https://github.com/meshcore-dev/MeshCore) **companion node** for an ESP32 with an
+A [MeshCore](https://github.com/meshcore-dev/MeshCore) **companion node** for an ESP32-WROOM with an
 SX1262 LoRa module, written in C on ESP-IDF. The MeshCore phone app (iOS / Android) connects
 over Bluetooth LE and uses the device as its LoRa radio; an optional 240x320 ILI9341 display
 shows status, messages and nearby nodes.
